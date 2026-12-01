@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | StudentHub{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">
+            Welcome, Administrator! Manage student records from here.
+        </p>
+    </div>
+</div>
+
+<div class="admin-dashboard-card">
+
+    <div class="admin-stat-card">
+        <div class="stat-icon purple">♙</div>
+        <p>Total Students</p>
+        <h2>{{ students|length }}</h2>
+        <small>Registered student records</small>
+    </div>
+
+    <div class="admin-actions">
+
+        <a href="{{ url_for('student_list') }}" class="primary-btn">
+            View Students
+        </a>
+
+        <a href="{{ url_for('add_student_page') }}" class="primary-btn">
+            Add Student
+        </a>
+
+        <form method="POST" action="{{ url_for('admin_logout') }}">
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

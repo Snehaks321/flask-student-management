@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | StudentHub
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        {% if session.get("is_admin") %}
+                <h1>Welcome back, Admin! 👋</h1>
+        {% else %}
+                <h1>Welcome to StudentHub! 👋</h1>
+        {% endif %}
+        <p class="subtitle">
+            Here's what's happening with your student records.
+        </p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-icon purple">♙</div>
+        <p>Total Students</p>
+        <h2>{{ students|length }}</h2>
+        <small>Registered students</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>System Status</p>
+        <h2>Active</h2>
+        <small>Application running</small>
+    </div>
+
+</div>
+
+<div class="section-card">
+
+    <div class="section-header">
+        <div>
+            <h2>Recent Students</h2>
+            <p>Overview of student records</p>
+        </div>
+
+        <a href="{{ url_for('student_list') }}" class="primary-btn">
+            View All Students →
+        </a>
+    </div>
+
+    {% if students %}
+
+        {% for student in students %}
+    <div class="student-row">
+        <div class="student-avatar">
+            {{ student["name"][0] }}
+        </div>
+
+        <div>
+            <strong>{{ student["name"] }}</strong>
+            <p>
+                {{ student["student_id"] }} |
+                {{ student["course"] }}
+            </p>
+        </div>
+    </div>
+         {% endfor %}
+
+    {% else %}
+        <p class="empty-message">No students found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

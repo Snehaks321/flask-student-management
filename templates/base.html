@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Student Management System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">S</span>
+                <h2>Student<span>Hub</span></h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('student_list') }}" class="nav-link">
+                    <span>♙</span> Students
+                </a>
+
+
+                <a href="{{ url_for('admin_login') }}" class="nav-link">
+                    <span>⚙</span> Admin Login
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Student Management System</p>
+                <small>Version 1.0</small>
+            </div>
+
+        </aside>
+
+        <!-- Main area -->
+        <div class="main-area">
+
+            <header class="topbar">
+                <div>
+                    <h3>Student Management</h3>
+                    <p>Manage your academic records</p>
+                </div>
+
+                <div class="profile">
+                    {% if session.get("is_admin") %}
+                            <div class="profile-icon">A</div>
+                            <span>Admin</span>
+                    {% else %}
+                             <div class="profile-icon">G</div>
+                             <span>Guest</span>
+                    {% endif %}
+                </div>
+            </header>
+
+            <main class="content">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="toast {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+            <footer>
+                © 2026 StudentHub. All rights reserved.
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

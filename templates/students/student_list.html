@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Students | StudentHub
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <p class="eyebrow">MANAGEMENT</p>
+        <h1>Students</h1>
+        <p class="subtitle">
+            View and manage all student records.
+        </p>
+    </div>
+</div>
+
+<div class="section-card">
+
+    <div class="section-header">
+        <div>
+            <h2>All Students</h2>
+            <p>{{ students|length }} student(s) found</p>
+        </div>
+    </div>
+
+    <!-- Search students by name or Student ID -->
+    <form method="GET"
+          action="{{ url_for('student_list') }}"
+          class="student-search-form">
+
+        <input
+            type="text"
+            name="q"
+            class="student-search-input"
+            placeholder="Search by name or Student ID"
+            value="{{ search_term }}"
+        >
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+        {% if search_term %}
+            <a href="{{ url_for('student_list') }}">Clear Search</a>
+        {% endif %}
+    </form>
+
+    {% if students %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Marks</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ student["id"] }}</td>
+                            <td>{{ student["student_id"] }}</td>
+                            <td>{{ student["name"] }}</td>
+                            <td>{{ student["age"] }}</td>
+                            <td>{{ student["course"] }}</td>
+                            <td>{{ student["email"] }}</td>
+                            <td>{{ student["marks"] }}</td>
+                            <td>{{ student["created_at"] }}</td>
+                           <td>
+                                <a href="{{ url_for('view_student', student_id=student['id']) }}">
+                                     View
+                                 </a>
+
+                             {% if session.get("is_admin") %}
+                              |
+                                <a href="{{ url_for('edit_student', student_db_id=student['id']) }}">
+                                    Edit
+                                </a>
+                             {% endif %}
+                             </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            <h3>No students found</h3>
+            <p>Student records will appear here.</p>
+        </div>
+
+    {% endif %}
+
+
+{% if session.get("is_admin") %}
+    <div class="table-footer">
+        <a href="{{ url_for('add_student_page') }}" class="primary-btn">
+            Add Student
+        </a>
+    </div>
+{% endif %}
+</div>
+
+{% endblock %}

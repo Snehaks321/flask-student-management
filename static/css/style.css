@@ -1,0 +1,682 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f5fb;
+    color: #252642;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #191a35;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    background: #7967e9;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    font-size: 20px;
+}
+
+.logo h2 span {
+    color: #9b8cff;
+}
+
+.menu-heading {
+    color: #9293ac;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-link {
+    color: #c3c4d8;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-link span {
+    margin-right: 12px;
+}
+
+.nav-link:hover {
+    background: #343453;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #aaaac0;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* Main area */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: white;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eeeef4;
+}
+
+.topbar h3 {
+    font-size: 17px;
+}
+
+.topbar p {
+    color: #9293a6;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.profile-icon,
+.student-avatar {
+    width: 42px;
+    height: 42px;
+    background: #eae7ff;
+    color: #7463df;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+/* Content */
+
+.content {
+    padding: 40px;
+     flex: 1;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #7967e9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #9293a6;
+    font-size: 14px;
+}
+
+/* Dashboard cards */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card,
+.section-card {
+    background: white;
+    padding: 26px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(30, 30, 70, 0.05);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.purple {
+    background: #eeeaff;
+    color: #7967e9;
+}
+
+.green {
+    background: #e3f8ed;
+    color: #20a568;
+}
+
+.stat-card p {
+    color: #9293a6;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.stat-card small {
+    color: #a1a2b2;
+}
+
+/* Student section */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: #999aab;
+    font-size: 12px;
+}
+
+.primary-btn {
+    background: #7967e9;
+    color: white;
+    padding: 13px 20px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #6250d0;
+    transform: translateY(-2px);
+}
+
+.student-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid #f0f0f5;
+}
+
+.student-row strong {
+    font-size: 14px;
+}
+
+.student-row p {
+    font-size: 12px;
+    color: #a0a1b0;
+    margin-top: 5px;
+}
+
+.status-badge {
+    margin-left: auto;
+    background: #e4f8ed;
+    color: #219b63;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #9293a6;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #a1a2b2;
+    font-size: 12px;
+}
+
+
+
+/* Student Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+thead {
+    background: #f4f2ff;
+}
+
+th {
+    color: #6250d0;
+    font-weight: 700;
+    padding: 16px 14px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #f0f0f5;
+    color: #55566b;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #faf9ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f5;
+}
+
+
+
+/* Add Student Form */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #55566b;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e3e3ed;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #7967e9;
+    box-shadow: 0 0 0 3px rgba(121, 103, 233, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.cancel-btn {
+    background: #f0eff6;
+    color: #55566b;
+    padding: 13px 20px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancel-btn:hover {
+    background: #e5e3ef;
+}
+
+
+
+/* Toast Notification */
+
+.toast {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.toast.success {
+    background: #e3f8ed;
+    color: #208653;
+    border: 1px solid #b8ebce;
+}
+
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .logo h2,
+    .menu-heading,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-link {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .nav-link span {
+        font-size: 22px;
+        margin: 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+/* Student search layout */
+.student-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    margin-bottom: 18px;
+}
+
+/* Search textbox */
+.student-search-input {
+    width: 380px;
+    padding: 11px 14px;
+    border: 1px solid #d8d5e8;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Search button */
+.search-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7962ed;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.search-btn:hover {
+    background-color: #624bd5;
+}
+
+
+
+/* Delete student button */
+.delete-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #dc3545;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #bb2d3b;
+}
+
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.table-footer form {
+    margin: 0;
+}
+
+/* Keep action buttons at equal height */
+.table-footer > a,
+.table-footer form button {
+    min-height: 40px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-footer form {
+    display: flex;
+    margin: 0;
+}
+
+
+
+
+
+
+/* Admin Dashboard */
+
+.admin-dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(30, 30, 70, 0.05);
+}
+
+.admin-stat-card {
+    background: #faf9ff;
+    border: 1px solid #eeeaff;
+    padding: 25px;
+    border-radius: 13px;
+    max-width: 300px;
+    margin-bottom: 30px;
+}
+
+.admin-stat-card p {
+    color: #9293a6;
+    font-size: 13px;
+}
+
+.admin-stat-card h2 {
+    font-size: 30px;
+    margin: 10px 0;
+    color: #252642;
+}
+
+.admin-stat-card small {
+    color: #a1a2b2;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-actions .primary-btn,
+.admin-actions .logout-btn {
+    min-height: 42px;
+    min-width: 125px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logout-btn {
+    padding: 13px 20px;
+    border: none;
+    background: #dc3545;
+    color: white;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #bb2d3b;
+}
+
+
+
+
+
+
+/* Admin Login Page */
+
+.admin-login-container {
+    max-width: 460px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(30, 30, 70, 0.05);
+}
+
+.admin-login-container h2 {
+    font-size: 24px;
+    color: #252642;
+    margin-bottom: 10px;
+}
+
+.admin-login-container > p {
+    color: #9293a6;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.admin-login-container button {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #7967e9;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-login-container button:hover {
+    background: #6250d0;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .admin-login-container {
+        margin: 20px auto;
+        padding: 25px;
+    }
+}
